@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Email Reply</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h2>Smart Reply</h2>
+        </header>
+        
+        <div id="setup-section" class="section">
+            <p style="font-size: 13px; text-align: center; color: #64748b;">Please configure your OpenAI API Key to get started.</p>
+            <input type="password" id="api-key" placeholder="sk-...">
+            <button id="save-key-btn" class="primary-btn">Save Key</button>
+        </div>
+
+        <div id="main-section" class="section hidden">
+            <button id="extract-btn" class="primary-btn">Analyze Email & Generate Replies</button>
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p style="font-size: 12px; color: #64748b;">Generating smart replies...</p>
+            </div>
+            
+            <div id="replies-container">
+                <!-- Replies will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Email Reply Generator",
+  "version": "1.0",
+  "description": "AI-powered extension that reads email content and generates smart reply suggestions.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "*://mail.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Smart Email Reply"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://mail.google.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
